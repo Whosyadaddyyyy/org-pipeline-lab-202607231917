@@ -1,0 +1,13 @@
+name: dispatch-org
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: test
+        required: false
+        default: none
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "dispatch payload=${{ inputs.payload }}"

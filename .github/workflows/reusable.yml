@@ -1,0 +1,11 @@
+name: reusable-org
+on:
+  workflow_call:
+    secrets:
+      CALLER_SECRET:
+        required: false
+jobs:
+  pass:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "reusable-ok has_secret=${{ secrets.CALLER_SECRET != '' }}"

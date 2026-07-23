@@ -1,0 +1,14 @@
+name: public-artifact
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  art:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "public-org-marker-$GITHUB_RUN_ID" > marker.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-org-marker
+          path: marker.txt
